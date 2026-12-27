@@ -77,6 +77,37 @@ func TestExtractChapterNumber(t *testing.T) {
 			input:    "seriesname-c01.cbz",
 			expected: "1",
 		},
+		// fractional chapters
+		{
+			name:     "padded fractional chapter",
+			input:    "ch001.5.cbz",
+			expected: "1.5",
+		},
+		{
+			name:     "fraction below one",
+			input:    "chapter_000.5.cbz",
+			expected: "0.5",
+		},
+		{
+			name:     "leading zero in fractional part",
+			input:    "c012.05.zip",
+			expected: "12.05",
+		},
+		{
+			name:     "inline fractional ch",
+			input:    "series-ch02.5.cbz",
+			expected: "2.5",
+		},
+		{
+			name:     "inline fractional chapter",
+			input:    "series Chapter 10.25.cbz",
+			expected: "10.25",
+		},
+		{
+			name:     "inline fractional c",
+			input:    "series-c003.75.cbz",
+			expected: "3.75",
+		},
 		// zero handling
 		{
 			name:     "chapter zero",
